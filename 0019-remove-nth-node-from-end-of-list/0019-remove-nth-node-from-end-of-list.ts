@@ -11,21 +11,21 @@
  */
 
 function removeNthFromEnd(head: ListNode | null, n: number): ListNode | null {
-    let size = 0;
-    let curr = head;
+    let curr:ListNode | null = head,
+        prev:ListNode | null = null;
+    let l = 0;
     while (curr){
         curr = curr.next;
-        size++;
+        l++;
     }
-    let removed = size - n;
-    if (!removed) return head.next;
+    let keep = l - n;
+    if (keep <= 0) return head ? head.next : null;
     curr = head;
-    let prev = null;
-    while (curr && removed){
+    while (keep && curr){
         prev = curr;
         curr = curr.next;
-        removed--;
+        keep--;
     }
-    prev.next = curr?.next;
+    prev.next = curr ? curr.next : null;
     return head;
 };
